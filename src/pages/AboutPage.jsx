@@ -339,62 +339,73 @@ export default function AboutPage() {
       <TeamSection />
 
       {/* REGISTRATION + DONATE CTA */}
-      <section className="py-20 sm:py-24">
-        <Container>
-          <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
-            <Reveal>
-              <div className="h-full rounded-[28px] border border-slate-200 bg-white p-8 shadow-sm">
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-crimson/10 text-brand-crimson">
-                  <BookOpenText size={24} />
-                </div>
-                <h3 className="text-xl font-bold text-brand-navy">Registered &amp; accountable</h3>
-                <ul className="mt-5 space-y-4 text-sm text-slate-700">
-                  {siteConfig.registration.map((item) => (
-                    <li key={item.label} className="border-b border-slate-100 pb-3">
-                      <p className="text-xs uppercase tracking-[0.16em] text-slate-500">{item.label}</p>
-                      <p className="mt-1 font-semibold">{item.value}</p>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-5 flex items-start gap-2 text-sm text-slate-600">
-                  <MapPin size={16} className="mt-0.5 shrink-0 text-brand-crimson" />
-                  {siteConfig.address}
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <div className="flex h-full flex-col justify-center rounded-[28px] bg-[linear-gradient(135deg,#0b2a5b,#dc143c)] p-8 text-white shadow-[0_30px_70px_rgba(11,42,91,0.22)] sm:p-12">
-                <HeartHandshake size={36} className="text-brand-gold" />
-                <p className="mt-5 font-display text-3xl leading-snug sm:text-4xl">
-                  “No one has ever become poor from giving.”
-                </p>
-                <p className="mt-3 text-slate-200">
-                  Don’t ignore those who are seeking your support. Every small gift helps a child, a family or a village.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-4">
-                  <Button
-                    to="/donate"
-                    variant="secondary"
-                    size="lg"
-                    className="!rounded-full bg-brand-gold text-slate-900 hover:bg-white"
-                  >
-                    Donate Now
-                  </Button>
-                  <Button
-                    to="/contact"
-                    variant="outline"
-                    size="lg"
-                    className="!rounded-full border-white/50 bg-transparent text-white hover:bg-white/10 hover:text-white"
-                  >
-                    Volunteer
-                  </Button>
-                </div>
-              </div>
-            </Reveal>
+    <section className="py-20 sm:py-24">
+  <Container>
+    <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
+      <Reveal>
+        <div className="h-full rounded-[28px] border border-slate-200 bg-white p-8 shadow-sm">
+          <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-crimson/10 text-brand-crimson">
+            <BookOpenText size={24} />
           </div>
-        </Container>
-      </section>
+
+          <h3 className="text-xl font-bold text-brand-navy">
+            Registered &amp; accountable
+          </h3>
+
+          <ul className="mt-5 space-y-4 text-sm text-slate-700">
+            {siteConfig.registration.map((item) => (
+              <li key={item.label} className="border-b border-slate-100 pb-3">
+                <p className="text-xs uppercase tracking-[0.16em] text-slate-500">
+                  {item.label}
+                </p>
+                <p className="mt-1 font-semibold">{item.value}</p>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-5 flex items-start gap-2 text-sm text-slate-600">
+            <MapPin size={16} className="mt-0.5 shrink-0 text-brand-crimson" />
+            {siteConfig.address}
+          </p>
+        </div>
+      </Reveal>
+
+      <Reveal delay={0.1}>
+        <div className="flex h-full flex-col justify-center rounded-[28px] bg-[linear-gradient(135deg,#0b2a5b,#163f8c)] p-8 text-white shadow-[0_30px_70px_rgba(11,42,91,0.22)] sm:p-12">
+          <HeartHandshake size={36} className="text-brand-gold" />
+
+          <p className="mt-5 font-display text-3xl leading-snug sm:text-4xl">
+            “No one has ever become poor from giving.”
+          </p>
+
+          <p className="mt-3 text-slate-200">
+            Don’t ignore those who are seeking your support. Every small gift helps a child, a family or a village.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Button
+              to="/donate"
+              variant="secondary"
+              size="lg"
+              className="!rounded-full !border-blue-500 !bg-blue-600 !text-white shadow-lg shadow-blue-950/20 transition hover:!border-blue-700 hover:!bg-blue-700 hover:!text-white"
+            >
+              Donate Now
+            </Button>
+
+            <Button
+              to="/contact"
+              variant="outline"
+              size="lg"
+              className="!rounded-full !border-blue-400 !bg-blue-600 !text-white shadow-lg shadow-blue-950/20 transition hover:!border-blue-700 hover:!bg-blue-700 hover:!text-white"
+            >
+              Volunteer
+            </Button>
+          </div>
+        </div>
+      </Reveal>
+    </div>
+  </Container>
+</section>
     </>
   )
 }

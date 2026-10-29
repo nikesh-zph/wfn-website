@@ -4,13 +4,17 @@
 @theme {
   --font-sans: 'Plus Jakarta Sans', sans-serif;
   --font-display: 'Playfair Display', serif;
-  --color-brand-crimson: #d72638;
-  --color-brand-crimson-dark: #a8152a;
-  --color-brand-crimson-soft: #ffe5ea;
+
+  --color-brand-crimson: #2563eb;
+  --color-brand-crimson-dark: #1d4ed8;
+  --color-brand-crimson-soft: #dbeafe;
+
   --color-brand-navy: #0b2a5b;
   --color-brand-navy-soft: #183d72;
+
   --color-brand-gold: #f4b400;
   --color-brand-gold-soft: #fff0bf;
+
   --color-brand-cream: #f7f3ee;
   --color-brand-ivory: #fffdf9;
   --color-brand-slate: #111827;
@@ -25,6 +29,11 @@
   --muted: #4b5563;
   --border: rgba(11, 42, 91, 0.12);
   --shadow-soft: 0 22px 60px rgba(11, 42, 91, 0.08);
+
+  --button-bg: #2563eb;
+  --button-hover: #1d4ed8;
+  --button-text: #ffffff;
+
   color: var(--text);
   background: var(--page-bg);
   font-family: 'Plus Jakarta Sans', sans-serif;
@@ -43,8 +52,8 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(circle at top left, rgba(244, 180, 0, 0.12), transparent 24%),
-    radial-gradient(circle at bottom right, rgba(215, 38, 56, 0.1), transparent 22%),
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(11, 42, 91, 0.08), transparent 22%),
     var(--page-bg);
   color: var(--text);
 }
@@ -69,7 +78,7 @@ textarea {
 }
 
 ::selection {
-  background: rgba(215, 38, 56, 0.18);
+  background: rgba(37, 99, 235, 0.18);
   color: #111827;
 }
 
@@ -97,12 +106,42 @@ textarea {
   }
 }
 
+@layer components {
+  .btn-primary {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border: 1px solid var(--button-bg);
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--button-hover);
+    border-color: var(--button-hover);
+    color: #ffffff;
+  }
+
+  .btn-outline {
+    background-color: var(--button-bg);
+    color: #ffffff;
+    border: 1px solid var(--button-bg);
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+
+  .btn-outline:hover {
+    background-color: var(--button-hover);
+    border-color: var(--button-hover);
+    color: #ffffff;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

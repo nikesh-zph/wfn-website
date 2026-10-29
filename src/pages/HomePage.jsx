@@ -357,26 +357,42 @@ export default function HomePage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="py-20 sm:py-24">
-        <Container>
-          <Reveal>
-            <div className="rounded-[32px] bg-[linear-gradient(135deg,#0b2a5b,#dc143c)] px-6 py-10 text-white shadow-[0_30px_70px_rgba(11,42,91,0.22)] sm:px-10 lg:flex lg:items-center lg:justify-between lg:px-14">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">Take action</p>
-                <h2 className="mt-3 font-display text-3xl sm:text-4xl">Stand with those who need support.</h2>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-4 lg:mt-0">
-                <Button to="/donate" variant="secondary" size="lg" className="!rounded-full bg-white text-brand-navy hover:bg-brand-cream">
-                  Donate
-                </Button>
-                <Button to="/contact" variant="outline" size="lg" className="!rounded-full border-white/50 bg-transparent text-white hover:bg-white/10 hover:text-white">
-                  Volunteer
-                </Button>
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+<section className="py-20 sm:py-24">
+  <Container>
+    <Reveal>
+      <div className="rounded-[32px] bg-[linear-gradient(135deg,#0b2a5b,#163f8c)] px-6 py-10 text-white shadow-[0_30px_70px_rgba(11,42,91,0.22)] sm:px-10 lg:flex lg:items-center lg:justify-between lg:px-14">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
+            Take action
+          </p>
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl">
+            Stand with those who need support.
+          </h2>
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-4 lg:mt-0">
+          <Button
+            to="/donate"
+            variant="secondary"
+            size="lg"
+            className="!rounded-full !border-blue-600 !bg-blue-600 !text-white shadow-lg shadow-blue-950/20 transition hover:!border-blue-700 hover:!bg-blue-700 hover:!text-white"
+          >
+            Donate
+          </Button>
+
+          <Button
+            to="/contact"
+            variant="outline"
+            size="lg"
+            className="!rounded-full !border-blue-600 !bg-blue-600 !text-white shadow-lg shadow-blue-950/20 transition hover:!border-blue-700 hover:!bg-blue-700 hover:!text-white"
+          >
+            Volunteer
+          </Button>
+        </div>
+      </div>
+    </Reveal>
+  </Container>
+</section>
     </>
   )
 }

@@ -104,7 +104,7 @@ export default function Footer() {
               to="/contact"
               variant="outline"
               size="lg"
-              className="!rounded-full border-white/50 bg-transparent text-white hover:bg-white/10 hover:text-white"
+              lassName="!rounded-full bg-brand-gold text-slate-900 hover:bg-white"
             >
               Volunteer
             </Button>
