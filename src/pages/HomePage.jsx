@@ -61,7 +61,7 @@ export default function HomePage() {
                   Donate
                   <ArrowRight size={18} />
                 </Button>
-                <Button to="/programs" variant="outline" size="lg" className="!rounded-full border-white/40 bg-brand-gold/15 text-white shadow-[0_10px_30px_rgba(244,180,0,0.18)] hover:bg-brand-gold/25 hover:text-white">
+                <Button to="/programs" variant="outline" size="lg" className="!rounded-full">
                   Our Programs
                 </Button>
               </div>
