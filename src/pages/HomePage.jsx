@@ -1,0 +1,382 @@
+import { ArrowRight, BookOpenText, Droplets, GraduationCap, HeartHandshake, Leaf, Trophy, Users } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import AnimatedCounter from '../components/ui/AnimatedCounter'
+import Button from '../components/ui/Button'
+import Card from '../components/ui/Card'
+import Container from '../components/ui/Container'
+import Reveal from '../components/ui/Reveal'
+import SectionHeading from '../components/ui/SectionHeading'
+import { gallery } from '../data/gallery'
+import { posts } from '../data/posts'
+import { programs } from '../data/programs'
+import { siteConfig } from '../data/siteConfig'
+import { works } from '../data/works'
+import usePageMetadata from '../hooks/usePageMetadata'
+
+const valueIcons = [HeartHandshake, BookOpenText, Users, Leaf]
+const workIcons = [GraduationCap, Droplets, HeartHandshake]
+
+export default function HomePage() {
+  usePageMetadata({
+    title: 'Home',
+    description:
+      'Work For Nepal is a non-profit social organization in Kamal, Jhapa, providing humanitarian support, education, health awareness and livelihood skills to vulnerable people.',
+  })
+
+  return (
+    <>
+      {/* HERO */}
+      <section className="relative isolate min-h-[620px] overflow-hidden bg-slate-950 sm:min-h-[680px]">
+        <div className="absolute inset-0">
+          <img
+            src="https://wfn.org.np/storage/2023/10/IMG20230424165947-768x433.jpg"
+            alt="Community members and volunteers at a Work For Nepal program"
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-center opacity-80"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,27,61,0.88)_0%,rgba(11,42,91,0.72)_42%,rgba(11,42,91,0.18)_100%)]"></div>
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-32 sm:px-6 lg:px-8 lg:pb-32 lg:pt-40">
+          <div className="max-w-3xl text-white">
+            <Reveal>
+              <p className="mb-5 inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-slate-100">
+                Serving Jhapa, Morang &amp; neighboring districts since {siteConfig.founded}
+              </p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <h1 className="font-display text-4xl leading-tight sm:text-5xl lg:text-7xl">
+                Serving the needy. Uplifting our communities.
+              </h1>
+            </Reveal>
+            <Reveal delay={0.2}>
+              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-200">
+                Work For Nepal is a non-profit, non-political social organization providing humanitarian support, education, health awareness and livelihood skills to vulnerable people in eastern Nepal.
+              </p>
+            </Reveal>
+            <Reveal delay={0.3}>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Button to="/donate" variant="primary" size="lg" className="!rounded-full">
+                  Donate
+                  <ArrowRight size={18} />
+                </Button>
+                <Button to="/programs" variant="outline" size="lg" className="!rounded-full border-white/40 bg-brand-gold/15 text-white shadow-[0_10px_30px_rgba(244,180,0,0.18)] hover:bg-brand-gold/25 hover:text-white">
+                  Our Programs
+                </Button>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* STATS */}
+      <section className="relative -mt-8 z-10 px-4 sm:px-6 lg:px-8">
+        <Container>
+          <div className="grid gap-4 rounded-[30px] border border-brand-navy/10 bg-gradient-to-br from-white via-brand-cream to-white p-4 shadow-[0_24px_70px_rgba(11,42,91,0.12)] sm:grid-cols-2 lg:grid-cols-4 lg:p-6">
+            {siteConfig.stats.map((stat, index) => (
+              <Reveal key={stat.label} delay={index * 0.08}>
+                <div className="rounded-2xl border border-brand-navy/10 bg-white/80 p-5 text-center shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_30px_rgba(11,42,91,0.08)]">
+                  <div className="text-3xl font-black text-brand-navy sm:text-4xl">
+                    <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                  </div>
+                  <p className="mt-2 text-sm uppercase tracking-[0.16em] text-slate-600">{stat.label}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* OUR STORY */}
+      <section className="py-20 sm:py-24">
+        <Container>
+          <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+            <Reveal>
+              <div className="overflow-hidden rounded-[28px] shadow-[0_28px_60px_rgba(15,23,42,0.12)]">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="https://wfn.org.np/storage/2023/10/IMG20230517113952-709x400.jpg"
+                  alt="Young community members collaborating on local development"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <div>
+                <SectionHeading
+                  eyebrow="Who we are"
+                  title="A grassroots organization from Kamal, Jhapa."
+                  description="Registered in 2015 (2071 BS), WFN serves needy and vulnerable people through humanitarian support in Jhapa, Morang and neighboring districts."
+                />
+                <p className="mt-6 text-base leading-8 text-slate-600">
+                  We work on health and sanitation, psychosocial wellbeing, education, children's rights, agriculture and life skills, so villagers can become independent and self-reliant. We also run orphan support, skill orientation training and a public library.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-4">
+                  <Link to="/about" className="inline-flex items-center gap-2 font-semibold text-brand-crimson transition hover:text-brand-crimson-dark">
+                    Learn more <ArrowRight size={16} />
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      {/* FEATURED PROGRAMS */}
+      <section className="bg-white py-20 sm:py-24">
+        <Container>
+          <SectionHeading
+            eyebrow="Featured programs"
+            title="Practical support for brighter futures"
+            description="Every program is designed to create visible, lasting change with the people who need it most."
+            centered
+          />
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            {programs.slice(0, 4).map((program, index) => (
+              <Reveal key={program.slug} delay={index * 0.08}>
+                <Card className="group h-full overflow-hidden transition duration-300 hover:-translate-y-2 hover:shadow-[0_25px_50px_rgba(15,23,42,0.08)]">
+                  <div className="overflow-hidden">
+                    <img src={program.image} alt={program.title} className="h-52 w-full object-cover transition duration-500 group-hover:scale-105" />
+                  </div>
+                  <div className="p-6">
+                    <div className="mb-4 flex items-center justify-between gap-3">
+                      <span className="rounded-full bg-brand-crimson/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-crimson">
+                        {program.category}
+                      </span>
+                      <Trophy size={16} className="text-brand-gold" />
+                    </div>
+                    <h3 className="text-xl font-bold text-slate-900">{program.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-slate-600">{program.summary}</p>
+                    <Link to={`/programs/${program.slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-crimson transition hover:text-brand-crimson-dark">
+                      Learn more <ArrowRight size={16} />
+                    </Link>
+                  </div>
+                </Card>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* OUR WORKS */}
+      <section className="relative isolate overflow-hidden bg-brand-navy py-20 text-white sm:py-24">
+        <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-brand-crimson/30 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-brand-gold/20 blur-3xl" />
+
+        <Container>
+          <div className="relative">
+            <Reveal>
+              <div className="mx-auto max-w-2xl text-center">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-gold">Our works</p>
+                <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl">
+                  Giving that reaches the people who need it
+                </h2>
+                <p className="mt-4 text-base leading-8 text-slate-300">
+                  From school supplies to safe drinking water, every donation turns into real, visible help for children and families.
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {works.map((work, index) => {
+                const Icon = workIcons[index]
+                return (
+                  <Reveal key={work.id} delay={index * 0.1}>
+                    <article className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-white text-slate-900 shadow-[0_25px_60px_rgba(0,0,0,0.25)] transition duration-300 hover:-translate-y-2">
+                      <div className="relative aspect-[4/3] overflow-hidden">
+                        <img
+                          src={work.image}
+                          alt={work.alt}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+                        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-crimson backdrop-blur">
+                          {work.tag}
+                        </span>
+                        <div className="absolute bottom-0 right-5 translate-y-1/2">
+                          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-crimson text-white shadow-lg ring-4 ring-white">
+                            <Icon size={26} />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-1 flex-col p-6 pt-9">
+                        <h3 className="text-xl font-bold text-brand-navy">{work.title}</h3>
+                        <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">{work.description}</p>
+                        <Link
+                          to="/donate"
+                          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-crimson transition-all hover:gap-3 hover:text-brand-crimson-dark"
+                        >
+                          Support this work <ArrowRight size={16} />
+                        </Link>
+                      </div>
+                    </article>
+                  </Reveal>
+                )
+              })}
+            </div>
+
+            <Reveal delay={0.2}>
+              <div className="mt-14 flex flex-col items-center justify-between gap-6 rounded-[28px] border border-white/15 bg-white/5 p-8 text-center backdrop-blur lg:flex-row lg:p-10 lg:text-left">
+                <div>
+                  <p className="font-display text-2xl leading-snug sm:text-3xl">
+                    “No one has ever become poor from giving.”
+                  </p>
+                  <p className="mt-2 text-sm text-slate-300">
+                    Don’t ignore those who are seeking your support. Every small gift matters.
+                  </p>
+                </div>
+                <Button
+                  to="/donate"
+                  variant="secondary"
+                  size="lg"
+                  className="!rounded-full bg-brand-gold text-slate-900 hover:bg-white"
+                >
+                  Donate Now <HeartHandshake size={18} />
+                </Button>
+              </div>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      {/* WHY CHOOSE US */}
+      <section className="bg-brand-cream py-20 sm:py-24">
+        <Container>
+          <SectionHeading
+            eyebrow="Why choose us"
+            title="Rooted in trust, shaped by community"
+            description="Our work is guided by values that keep us accountable to the people and places we serve."
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            {siteConfig.values.map((value, index) => {
+              const Icon = valueIcons[index]
+              return (
+                <Reveal key={value.title} delay={index * 0.08}>
+                  <Card className="h-full p-6">
+                    <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-crimson/10 text-brand-crimson">
+                      <Icon size={24} />
+                    </div>
+                    <h3 className="text-xl font-bold text-slate-900">{value.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-slate-600">{value.description}</p>
+                  </Card>
+                </Reveal>
+              )
+            })}
+          </div>
+        </Container>
+      </section>
+
+      {/* GALLERY */}
+      <section className="py-20 sm:py-24">
+        <Container>
+          <div className="flex items-end justify-between gap-6">
+            <SectionHeading eyebrow="Gallery" title="Moments from the field" description="A glimpse into the communities, volunteers, and families we stand beside." />
+            <Link to="/gallery" className="hidden items-center gap-2 text-sm font-semibold text-brand-crimson transition hover:text-brand-crimson-dark md:inline-flex">
+              View gallery <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {gallery.slice(0, 6).map((image, index) => (
+              <Reveal key={image.id} delay={index * 0.05}>
+                <div className="group relative overflow-hidden rounded-[24px]">
+                  <img src={image.src} alt={image.alt} className="h-72 w-full object-cover transition duration-500 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+                    <p className="text-xs uppercase tracking-[0.18em] text-brand-gold">{image.category}</p>
+                    <h3 className="mt-2 text-xl font-semibold">{image.title}</h3>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* REGISTERED & TRANSPARENT (replaces testimonials) */}
+      <section className="bg-white py-20 sm:py-24">
+        <Container>
+          <Reveal>
+            <div className="grid gap-8 rounded-[28px] border border-slate-200 bg-brand-cream p-8 lg:grid-cols-2 lg:p-12">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-crimson">Registered &amp; trusted</p>
+                <h2 className="mt-3 font-display text-3xl text-brand-navy sm:text-4xl">
+                  A registered non-profit you can count on.
+                </h2>
+                <p className="mt-4 text-slate-600">
+                  WFN is a non-governmental, non-profit, non-political and non-religious organization, registered and affiliated with the Social Welfare Council.
+                </p>
+              </div>
+              <ul className="space-y-3 text-sm text-slate-700">
+                {siteConfig.registration.map((item) => (
+                  <li key={item.label} className="flex justify-between gap-4 border-b border-slate-200 pb-3">
+                    <span className="font-semibold">{item.label}</span>
+                    <span className="text-right">{item.value}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* BLOG */}
+      <section className="bg-brand-cream py-20 sm:py-24">
+        <Container>
+          <SectionHeading eyebrow="Updates" title="Latest updates from the field" description="News, reflections, and stories from the communities we serve." centered />
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {posts.slice(0, 3).map((post, index) => (
+              <Reveal key={post.slug} delay={index * 0.08}>
+                <Card className="group h-full overflow-hidden">
+                  <img src={post.image} alt={post.title} className="h-56 w-full object-cover transition duration-500 group-hover:scale-105" />
+                  <div className="p-6">
+                    <div className="mb-4 flex items-center justify-between text-xs uppercase tracking-[0.16em] text-slate-500">
+                      <span>{post.category}</span>
+                      <span>{post.readTime}</span>
+                    </div>
+                    <h3 className="text-2xl font-bold text-slate-900">{post.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-slate-600">{post.excerpt}</p>
+                    <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-4 text-sm text-slate-500">
+                      <span>{post.author}</span>
+                      <Link to={`/blog/${post.slug}`} className="inline-flex items-center gap-2 font-semibold text-brand-crimson transition hover:text-brand-crimson-dark">
+                        Read more <ArrowRight size={16} />
+                      </Link>
+                    </div>
+                  </div>
+                </Card>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="py-20 sm:py-24">
+        <Container>
+          <Reveal>
+            <div className="rounded-[32px] bg-[linear-gradient(135deg,#0b2a5b,#dc143c)] px-6 py-10 text-white shadow-[0_30px_70px_rgba(11,42,91,0.22)] sm:px-10 lg:flex lg:items-center lg:justify-between lg:px-14">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">Take action</p>
+                <h2 className="mt-3 font-display text-3xl sm:text-4xl">Stand with those who need support.</h2>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-4 lg:mt-0">
+                <Button to="/donate" variant="secondary" size="lg" className="!rounded-full bg-white text-brand-navy hover:bg-brand-cream">
+                  Donate
+                </Button>
+                <Button to="/contact" variant="outline" size="lg" className="!rounded-full border-white/50 bg-transparent text-white hover:bg-white/10 hover:text-white">
+                  Volunteer
+                </Button>
+              </div>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+    </>
+  )
+}

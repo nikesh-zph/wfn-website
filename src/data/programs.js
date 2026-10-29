@@ -1,0 +1,118 @@
+export const programs = [
+  {
+    id: 1,
+    slug: 'education-support',
+    title: 'Education Support',
+    category: 'Education',
+    image: 'https://wfn.org.np/storage/2023/09/Orphan-Education-Donation-533x400.jpeg',
+    summary:
+      'Basic educational support for children living below the poverty line, orphans and talented students who need a chance to learn.',
+    description:
+      'WFN supports children from poor families, orphans and talented students with basic educational help so that poverty does not end their schooling. We also work to give learners a place to study through a public library and offer consultation for better quality education.',
+    goals: [
+      'Provide basic educational support to children in need',
+      'Support orphans through an orphan support unit',
+      'Establish a public library for learners',
+    ],
+    location: 'Jhapa, Morang & neighboring districts',
+    impact: 'Ongoing program', // TODO: add a real figure, e.g. "120 students supported"
+    badge: 'Learning',
+  },
+  {
+    id: 2,
+    slug: 'psychosocial-support',
+    title: 'Psychosocial Support',
+    category: 'Psychosocial',
+    image: 'https://wfn.org.np/storage/2023/09/Orphan-Education-Donation-533x400.jpeg', // TODO: replace with a real psychosocial program photo
+    summary:
+      'Bio-psychosocial care for disaster victims, and psychosocial support for school teachers, students and parents.',
+    description:
+      'We provide bio-psychosocial support to people affected by natural calamities, and psychosocial support to teachers, students and parents. Our work also includes personality development and awareness on life and social challenges, helping people cope through their own inner strength.',
+    goals: [
+      'Support victims of natural calamities',
+      'Provide psychosocial care to teachers, students and parents',
+      'Build awareness on life and social challenges',
+    ],
+    location: 'Jhapa, Morang & neighboring districts',
+    impact: 'Ongoing program', // TODO: add a real figure
+    badge: 'Care',
+  },
+  {
+    id: 3,
+    slug: 'health-and-sanitation',
+    title: 'Health & Sanitation',
+    category: 'Health',
+    image: 'https://wfn.org.np/storage/2023/10/IMG20230424165947-768x433.jpg',
+    summary:
+      'School health programs and awareness on health and sanitation for local youth and families.',
+    description:
+      'WFN conducts school health programs and raises awareness on health and sanitation among local youth and villagers. We also help people understand their rights, duties and responsibilities, including children’s rights.',
+    goals: [
+      'Conduct school health programs',
+      'Improve awareness of health and sanitation',
+      'Promote children’s rights and responsibilities',
+    ],
+    location: 'Jhapa, Morang & neighboring districts',
+    impact: 'Ongoing program', // TODO: add a real figure
+    badge: 'Health',
+  },
+  {
+    id: 4,
+    slug: 'livelihood-and-agriculture',
+    title: 'Livelihood & Agriculture',
+    category: 'Livelihood',
+    image: 'https://wfn.org.np/storage/2023/09/Clean-Water-Donation-768x336.jpg', // TODO: replace with a real livelihood or agriculture photo
+    summary:
+      'Skill orientation training, agriculture support and income-generating assistance to help villagers become self-reliant.',
+    description:
+      'We provide technical, human resource and management support for income-generating activities, assist agricultural programs, and run life skill and skill orientation training. The aim is to help villagers feel independent and self-reliant, and to promote appropriate technologies that respond to basic needs.',
+    goals: [
+      'Support income-generating activities',
+      'Assist agriculture programs',
+      'Run life skill and skill orientation training',
+    ],
+    location: 'Jhapa, Morang & neighboring districts',
+    impact: 'Ongoing program', // TODO: add a real figure
+    badge: 'Livelihood',
+  },
+  {
+    id: 5,
+    slug: 'environment-awareness',
+    title: 'Environment Awareness',
+    category: 'Environment',
+    image: 'https://wfn.org.np/storage/2023/09/Clean-Water-Donation-768x336.jpg', // TODO: replace with a real environment photo
+    summary:
+      'Community awareness on environmental protection and appropriate technologies that improve everyday life.',
+    description:
+      'WFN works to make people aware of environmental protection issues and to promote appropriate technologies that meet the basic needs of rural communities while improving quality of life and local economic conditions.',
+    goals: [
+      'Raise awareness on environmental protection',
+      'Promote appropriate technologies',
+      'Improve quality of life and local economy',
+    ],
+    location: 'Jhapa, Morang & neighboring districts',
+    impact: 'Ongoing program', // TODO: add a real figure
+    badge: 'Environment',
+  },
+  {
+    id: 6,
+    slug: 'vulnerable-groups-and-community',
+    title: 'Support for Vulnerable Groups',
+    category: 'Humanitarian',
+    image: 'https://wfn.org.np/storage/2026/04/WhatsApp-Image-2026-04-10-at-6.54.30-PM-969x800.jpeg',
+    summary:
+      'Humanitarian help for elderly, disabled and vulnerable people, and for families who need better shelter.',
+    description:
+      'We provide humanitarian support to elderly and disabled people and other vulnerable groups, offer overall support for better shelter, and motivate people to unite and work collectively for community development. We also share experiences and ideas on rural development with other NGOs.',
+    goals: [
+      'Support elderly, disabled and vulnerable people',
+      'Help families with better shelter',
+      'Encourage communities to work together',
+    ],
+    location: 'Jhapa, Morang & neighboring districts',
+    impact: 'Ongoing program', // TODO: add a real figure
+    badge: 'Support',
+  },
+]
+
+export const programCategories = ['All', ...new Set(programs.map((program) => program.category))]
