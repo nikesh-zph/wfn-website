@@ -1,6 +1,30 @@
+import rasuwaReliefImage from '../assets/WhatsApp Image 2026-10-29 at 1.34.13 PM.jpeg'
+
 export const posts = [
+    {
+    id: 6,
+    slug: 'standing-together-for-rasuwa-flood-affected-communities',
+    title: 'Standing Together for Rasuwa: Extending a Helping Hand to Flood-Affected Communities',
+    category: 'Disaster Relief',
+    featured: true,
+    image: rasuwaReliefImage,
+    imageAlt: 'A humanitarian outreach effort for flood-affected communities in Rasuwa',
+    excerpt:
+      'When floods disrupt lives in Rasuwa, communities need immediate care, practical support, and the assurance that no one is left behind. Work For Nepal stands with them.',
+    author: 'Work For Nepal Team',
+    date: '2026-11-02',
+    readTime: '4 min read',
+    content: [
+      'The recent flooding and landslides in Rasuwa have left families facing damage to their homes, loss of belongings, and uncertainty about what comes next. In times like these, relief is not only about food and shelter—it is also about restoring dignity, hope, and solidarity.',
+      'Work For Nepal believes that communities should never have to face crisis alone. That is why we are standing together with the people of Rasuwa, extending a helping hand to families affected by the flood and supporting them with practical humanitarian assistance.',
+      'Our response is grounded in the values of compassion and community. We are not just delivering aid; we are walking alongside people during one of their most difficult moments. Every contribution, every volunteer effort, and every act of kindness becomes a lifeline for families trying to rebuild their lives.',
+      'In flood-affected areas, even basic support can make a huge difference. Safe food, essential supplies, and timely care can reduce fear and help families regain a sense of stability. These are the essentials we aim to provide wherever the need is greatest.',
+      'As we stand with the people of Rasuwa, we also call on others to join this effort. A stronger response begins when more people decide to care. Whether through donations, outreach, or encouragement, each contribution helps create a more resilient community.',
+      'Together, we can show that in the face of disaster, compassion is stronger than fear. Work For Nepal remains committed to supporting flood-affected communities and helping them recover with hope, dignity, and strength.',
+    ],
+  },
   {
-    id: 1,
+    id: 2,
     slug: 'ramadhan-food-program-2026-barhadashi-jhapa',
     title: 'Ramadhan Food Program 2026 in Barhadashi Rural Municipality-4, Jhapa',
     category: 'Food Support',
@@ -21,7 +45,7 @@ export const posts = [
     ],
   },
   {
-    id: 2,
+    id: 3,
     slug: 'school-bags-and-learning-materials-for-needy-students',
     title: 'School Bags and Learning Materials for Needy Students',
     category: 'Education',
@@ -41,7 +65,7 @@ export const posts = [
     ],
   },
   {
-    id: 3,
+    id: 4,
     slug: 'pure-drinking-water-for-school-children',
     title: 'Pure Drinking Water for School Children',
     category: 'Water & Health',
@@ -61,7 +85,7 @@ export const posts = [
     ],
   },
   {
-    id: 4,
+    id: 5,
     slug: 'clean-water-donation-for-needy-village-families',
     title: 'Clean Water Donation for Needy Village Families',
     category: 'Community',
@@ -80,29 +104,8 @@ export const posts = [
       // TODO: add the village name, how many families were helped and the date.
     ],
   },
-  {
-    id: 5,
-    slug: 'building-a-public-library-for-learners',
-    title: 'Why We Are Working to Build a Public Library for Learners',
-    category: 'Learning',
-    featured: false,
-    image:
-      'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80',
-    imageAlt: 'Children learning together',
-    excerpt:
-      'Books and a quiet place to study are out of reach for many rural learners. A public library is one of WFN’s long-term goals for Kamal and nearby communities.',
-    author: 'Work For Nepal Team',
-    date: '2026-10-29',
-    readTime: '3 min read',
-    content: [
-      'Many students in rural communities have no access to books beyond their school textbooks, and no quiet space to study after class.',
-      'One of Work For Nepal’s objectives is to establish a public library for learners, together with a public relations center. A library gives children, youth and adults a place to read, learn and grow, whatever their family income.',
-      'Alongside our education support for needy children, orphans and talented students, the library is a long-term investment in the community’s future.',
-      'If you would like to help, whether by donating books, funds or your time, please get in touch through our contact page.',
-      // TODO: update with the real progress and location of the library.
-    ],
-  },
-]
+
+] 
 
 export const postCategories = ['All', ...new Set(posts.map((post) => post.category))]
 

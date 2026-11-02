@@ -1,3 +1,8 @@
+import whatsappOne from '../assets/WhatsApp Image 2026-10-29 at 1.34.13 PM.jpeg'
+import whatsappTwo from '../assets/WhatsApp Image 2026-10-29 at 1.34.16 PM (1).jpeg'
+import whatsappThree from '../assets/WhatsApp Image 2026-10-29 at 1.34.17 PM.jpeg'
+import whatsappFour from '../assets/WhatsApp Image 2026-10-29 at 1.34.19 PM.jpeg'
+
 export const gallery = [
   // ---- Real WFN photos ----
   {
@@ -28,10 +33,34 @@ export const gallery = [
     src: 'https://wfn.org.np/storage/2023/09/Clean-Water-Donation-768x336.jpg',
     alt: 'Pure drinking water donated to needy families in a village',
   },
-
-  // ---- Stock placeholders: replace with real WFN photos ----
-
-
+  {
+    id: 5,
+    title: 'Community support moments',
+    category: 'Community',
+    src: whatsappOne,
+    alt: 'Community support and volunteer activity captured during a WFN program',
+  },
+  {
+    id: 6,
+    title: 'Volunteer outreach in action',
+    category: 'Community',
+    src: whatsappTwo,
+    alt: 'WFN volunteers and community members engaged in outreach work',
+  },
+  {
+    id: 7,
+    title: 'Education support and care',
+    category: 'Education',
+    src: whatsappThree,
+    alt: 'Education support effort in action with children and volunteers',
+  },
+  {
+    id: 8,
+    title: 'Helping families with essentials',
+    category: 'Food Support',
+    src: whatsappFour,
+    alt: 'WFN helping families with essential support and care',
+  },
 ]
 
 export const galleryCategories = ['All', ...new Set(gallery.map((item) => item.category))]
