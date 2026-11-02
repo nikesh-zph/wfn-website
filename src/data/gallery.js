@@ -1,7 +1,4 @@
-import whatsappOne from '../assets/WhatsApp Image 2026-10-29 at 1.34.13 PM.jpeg'
-import whatsappTwo from '../assets/WhatsApp Image 2026-10-29 at 1.34.16 PM (1).jpeg'
-import whatsappThree from '../assets/WhatsApp Image 2026-10-29 at 1.34.17 PM.jpeg'
-import whatsappFour from '../assets/WhatsApp Image 2026-10-29 at 1.34.19 PM.jpeg'
+const whatsappRemote = 'https://wfn.org.np/wp-content/uploads/2026/11/WhatsApp-Image-2026-10-29-at-1.34.19-PM-scaled.jpeg'
 
 export const gallery = [
   // ---- Real WFN photos ----
@@ -37,28 +34,28 @@ export const gallery = [
     id: 5,
     title: 'Community support moments',
     category: 'Community',
-    src: whatsappOne,
+    src: whatsappRemote,
     alt: 'Community support and volunteer activity captured during a WFN program',
   },
   {
     id: 6,
     title: 'Volunteer outreach in action',
     category: 'Community',
-    src: whatsappTwo,
+    src: whatsappRemote,
     alt: 'WFN volunteers and community members engaged in outreach work',
   },
   {
     id: 7,
     title: 'Education support and care',
     category: 'Education',
-    src: whatsappThree,
+    src: whatsappRemote,
     alt: 'Education support effort in action with children and volunteers',
   },
   {
     id: 8,
     title: 'Helping families with essentials',
     category: 'Food Support',
-    src: whatsappFour,
+    src: whatsappRemote,
     alt: 'WFN helping families with essential support and care',
   },
 ]

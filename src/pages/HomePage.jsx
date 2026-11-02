@@ -29,13 +29,12 @@ export default function HomePage() {
       <section className="relative isolate min-h-[620px] overflow-hidden bg-slate-950 sm:min-h-[680px]">
         <div className="absolute inset-0">
           <img
-            src="https://wfn.org.np/wp-content/uploads/2026/11/WhatsApp-Image-2026-10-29-at-1.34.13-PM-scaled.jpeg"
+            src="https://wfn.org.np/storage/2023/10/IMG20230424165947-768x433.jpg"
             alt="Community members and volunteers at a Work For Nepal program"
             fetchPriority="high"
             decoding="async"
-            className="h-full w-full scale-105 object-cover object-center"
+            className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(2,6,23,0.78)_0%,rgba(15,23,42,0.62)_38%,rgba(15,23,42,0.26)_100%)]"></div>
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-32 sm:px-6 lg:px-8 lg:pb-32 lg:pt-40">
@@ -125,7 +124,35 @@ export default function HomePage() {
         </Container>
       </section>
 
-      
+      {/* BLOG */}
+      <section className="bg-brand-cream py-20 sm:py-24">
+        <Container>
+          <SectionHeading eyebrow="Updates" title="Latest updates from the field" description="News, reflections, and stories from the communities we serve." centered />
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {posts.slice(0, 3).map((post, index) => (
+              <Reveal key={post.slug} delay={index * 0.08}>
+                <Card className="group h-full overflow-hidden">
+                  <img src={post.image} alt={post.title} className="h-56 w-full object-cover transition duration-500 group-hover:scale-105" />
+                  <div className="p-6">
+                    <div className="mb-4 flex items-center justify-between text-xs uppercase tracking-[0.16em] text-slate-500">
+                      <span>{post.category}</span>
+                      <span>{post.readTime}</span>
+                    </div>
+                    <h3 className="text-2xl font-bold text-slate-900">{post.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-slate-600">{post.excerpt}</p>
+                    <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-4 text-sm text-slate-500">
+                      <span>{post.author}</span>
+                      <Link to={`/blog/${post.slug}`} className="inline-flex items-center gap-2 font-semibold text-brand-crimson transition hover:text-brand-crimson-dark">
+                        Read more <ArrowRight size={16} />
+                      </Link>
+                    </div>
+                  </div>
+                </Card>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
 
       {/* FEATURED PROGRAMS */}
       <section className="bg-white py-20 sm:py-24">

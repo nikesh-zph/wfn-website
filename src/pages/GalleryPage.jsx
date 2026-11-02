@@ -50,29 +50,34 @@ export default function GalleryPage() {
 
   const visibleItems = filteredGallery.slice(0, visibleCount)
   const hasMore = visibleCount < filteredGallery.length
+  const isOpen = selectedIndex !== null
 
-  // Reset batch when the filter changes
+  const loadMore = useCallback(() => {
+    setVisibleCount((count) => Math.min(count + BATCH_SIZE, filteredGallery.length))
+  }, [filteredGallery.length])
+
+  // Reset batch + close lightbox when the filter changes
   useEffect(() => {
     setVisibleCount(BATCH_SIZE)
+    setSelectedIndex(null)
   }, [activeFilter])
 
-  // Load more as the user scrolls near the bottom
+  // Infinite scroll: re-observe after every batch so it keeps loading
+  // if the sentinel is still on screen (short pages / big monitors)
   useEffect(() => {
     const node = sentinelRef.current
-    if (!node || !hasMore) return undefined
+    if (!node || !hasMore || isOpen) return undefined
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setVisibleCount((count) => count + BATCH_SIZE)
-        }
+      ([entry]) => {
+        if (entry.isIntersecting) loadMore()
       },
-      { rootMargin: '300px 0px' },
+      { rootMargin: '0px 0px 400px 0px' },
     )
 
     observer.observe(node)
     return () => observer.disconnect()
-  }, [hasMore, visibleCount, activeFilter])
+  }, [hasMore, isOpen, loadMore, visibleCount])
 
   const closeLightbox = useCallback(() => setSelectedIndex(null), [])
 
@@ -90,19 +95,31 @@ export default function GalleryPage() {
     })
   }, [filteredGallery.length])
 
-  // Lock page scroll while the lightbox is open, restore it after
+  // Lock scroll while lightbox is open; always fully unlock on close
   useEffect(() => {
-    if (selectedIndex === null) return undefined
-    const previous = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    if (!isOpen) return undefined
+
+    const scrollY = window.scrollY
+    const { body } = document
+    body.style.position = 'fixed'
+    body.style.top = `-${scrollY}px`
+    body.style.left = '0'
+    body.style.right = '0'
+    body.style.overflow = 'hidden'
+
     return () => {
-      document.body.style.overflow = previous
+      body.style.position = ''
+      body.style.top = ''
+      body.style.left = ''
+      body.style.right = ''
+      body.style.overflow = ''
+      window.scrollTo(0, scrollY)
     }
-  }, [selectedIndex === null])
+  }, [isOpen])
 
   // Keyboard controls
   useEffect(() => {
-    if (selectedIndex === null) return undefined
+    if (!isOpen) return undefined
     const onKey = (event) => {
       if (event.key === 'Escape') closeLightbox()
       if (event.key === 'ArrowRight') onNext()
@@ -110,7 +127,7 @@ export default function GalleryPage() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [selectedIndex, closeLightbox, onNext, onPrev])
+  }, [isOpen, closeLightbox, onNext, onPrev])
 
   return (
     <>
@@ -122,7 +139,7 @@ export default function GalleryPage() {
       />
 
       <section className="bg-brand-cream pb-20 sm:pb-24">
-        {/* Sticky, horizontally scrollable filter bar */}
+        {/* Sticky filter bar — adjust top-0 to your navbar height if it's fixed, e.g. top-16 */}
         <div className="sticky top-0 z-30 border-b border-slate-200/70 bg-brand-cream/90 backdrop-blur">
           <Container>
             <div className="flex gap-3 overflow-x-auto py-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -174,12 +191,11 @@ export default function GalleryPage() {
             </div>
           )}
 
-          {/* Infinite-scroll trigger */}
           {hasMore && (
             <div ref={sentinelRef} className="flex justify-center py-10">
               <button
                 type="button"
-                onClick={() => setVisibleCount((count) => count + BATCH_SIZE)}
+                onClick={loadMore}
                 className="rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-brand-navy shadow-sm transition hover:border-brand-crimson hover:text-brand-crimson"
               >
                 Load more

@@ -1,4 +1,4 @@
-import rasuwaReliefImage from '../assets/WhatsApp Image 2026-10-29 at 1.34.13 PM.jpeg'
+const rasuwaReliefImage = 'https://wfn.org.np/wp-content/uploads/2026/11/WhatsApp-Image-2026-10-29-at-1.34.19-PM-scaled.jpeg'
 
 export const posts = [
     {
