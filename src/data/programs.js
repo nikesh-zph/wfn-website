@@ -23,7 +23,7 @@ export const programs = [
     slug: 'psychosocial-support',
     title: 'Psychosocial Support',
     category: 'Psychosocial',
-    image: 'https://wfn.org.np/storage/2023/09/Orphan-Education-Donation-533x400.jpeg', // TODO: replace with a real psychosocial program photo
+    image: 'https://wfn.org.np/wp-content/uploads/2026/11/WhatsApp-Image-2026-10-29-at-1.34.19-PM-scaled.jpeg', // TODO: replace with a real psychosocial program photo
     summary:
       'Bio-psychosocial care for disaster victims, and psychosocial support for school teachers, students and parents.',
     description:
