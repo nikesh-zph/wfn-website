@@ -16,6 +16,37 @@ import usePageMetadata from '../hooks/usePageMetadata'
 const valueIcons = [HeartHandshake, BookOpenText, Users, Leaf]
 const workIcons = [GraduationCap, Droplets, HeartHandshake]
 
+const homeHighlights = [
+  {
+    image: 'https://wfn.org.np/wp-content/uploads/2026/11/IMG-20261103-WA0000.jpg',
+    label: 'Pure water',
+    title: 'Clean water for healthier families',
+    description:
+      'Safe drinking water changes health, school attendance, and daily life for families in vulnerable communities.',
+  },
+  {
+    image: 'https://wfn.org.np/wp-content/uploads/2026/11/IMG-20261103-WA0013.jpg',
+    label: 'Mobility support',
+    title: 'Provision of wheelchair support',
+    description:
+      'Supportive equipment creates movement, dignity, and independence for people facing physical challenges.',
+  },
+  {
+    image: 'https://wfn.org.np/wp-content/uploads/2026/11/IMG-20261103-WA0014.jpg',
+    label: 'Education support',
+    title: 'Education Support Program (ESP)',
+    description:
+      'School materials and learning opportunities help children rise with confidence and preparation for the future.',
+  },
+  {
+    image: 'https://wfn.org.np/wp-content/uploads/2026/11/IMG-20261103-WA0010.jpg',
+    label: 'Health care',
+    title: 'Cataract surgery under HANP',
+    description:
+      'Timely treatment restores sight and improves quality of life for elders and families facing preventable blindness.',
+  },
+]
+
 export default function HomePage() {
   usePageMetadata({
     title: 'Home',
@@ -29,28 +60,29 @@ export default function HomePage() {
       <section className="relative isolate min-h-[620px] overflow-hidden bg-slate-950 sm:min-h-[680px]">
         <div className="absolute inset-0">
           <img
-            src="https://wfn.org.np/storage/2023/10/IMG20230424165947-768x433.jpg"
+            src="https://wfn.org.np/wp-content/uploads/2026/11/WhatsApp-Image-2026-10-29-at-1.34.13-PM-scaled.jpeg"
             alt="Community members and volunteers at a Work For Nepal program"
             fetchPriority="high"
             decoding="async"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full scale-105 object-cover object-center"
           />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(2,6,23,0.72)_0%,rgba(15,23,42,0.65)_38%,rgba(15,23,42,0.28)_100%)]"></div>
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-32 sm:px-6 lg:px-8 lg:pb-32 lg:pt-40">
           <div className="max-w-3xl text-white">
             <Reveal>
-              <p className="mb-5 inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-slate-100">
+              <p className="mb-5 inline-flex rounded-full border border-white/30 bg-white/12 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-white">
                 Serving Jhapa, Morang &amp; neighboring districts since {siteConfig.founded}
               </p>
             </Reveal>
             <Reveal delay={0.1}>
-              <h1 className="font-display text-4xl leading-tight sm:text-5xl lg:text-7xl">
+              <h1 className="font-display text-4xl leading-tight text-white sm:text-5xl lg:text-7xl">
                 Serving the needy. Uplifting our communities.
               </h1>
             </Reveal>
             <Reveal delay={0.2}>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-200">
+              <p className="mt-6 max-w-xl text-lg leading-8 text-white/90">
                 Work For Nepal is a non-profit, non-political social organization providing humanitarian support, education, health awareness and livelihood skills to vulnerable people in eastern Nepal.
               </p>
             </Reveal>
@@ -150,6 +182,43 @@ export default function HomePage() {
                 </Card>
               </Reveal>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* FEATURED HIGHLIGHTS */}
+      <section className="bg-white py-20 sm:py-24">
+        <Container>
+          <SectionHeading
+            eyebrow="Impact in action"
+            title="Programs that restore dignity and hope"
+            description="Every project reflects WFN’s commitment to health, education, mobility, and community care."
+            centered
+          />
+
+          <div className="mt-10 overflow-hidden rounded-[32px] border border-slate-200 bg-brand-cream shadow-[0_20px_50px_rgba(15,23,42,0.05)]">
+            <div className="relative h-[340px] md:h-[420px]">
+              {homeHighlights.map((item, index) => (
+                <div
+                  key={item.title}
+                  className="highlight-slide"
+                  style={{ animationDelay: `${index * 3}s` }}
+                >
+                  <div className="grid gap-0 md:grid-cols-[1.1fr_0.9fr]">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="h-[340px] w-full object-cover md:h-[420px]"
+                    />
+                    <div className="flex flex-col justify-center bg-white p-8 md:p-12">
+                      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-crimson">{item.label}</p>
+                      <h3 className="mt-3 font-display text-3xl text-brand-navy">{item.title}</h3>
+                      <p className="mt-4 text-base leading-8 text-slate-600">{item.description}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </Container>
       </section>
@@ -268,6 +337,47 @@ export default function HomePage() {
                 >
                   Donate Now <HeartHandshake size={18} />
                 </Button>
+              </div>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      {/* WATER TREATMENT PLANT */}
+      <section className="bg-brand-cream py-20 sm:py-24">
+        <Container>
+          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+            <Reveal>
+              <div className="overflow-hidden rounded-[28px] shadow-[0_28px_60px_rgba(15,23,42,0.12)]">
+                <img
+                  src="https://wfn.org.np/wp-content/uploads/2026/11/IMG-20261103-WA0000.jpg"
+                  alt="Drinking water treatment plant and safe water installation"
+                  className="h-[420px] w-full object-cover"
+                />
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-crimson">Pure water</p>
+                <h2 className="mt-3 font-display text-3xl text-brand-navy sm:text-4xl">
+                  Clean, safe water starts with proper treatment.
+                </h2>
+                <p className="mt-5 text-base leading-8 text-slate-600">
+                  A drinking water treatment plant is a facility that takes raw water from a source like a river, well, or spring and cleans it so it is safe to drink.
+                </p>
+
+                <ol className="mt-6 space-y-3 text-sm leading-7 text-slate-700">
+                  <li><span className="font-semibold text-brand-navy">1.</span> Screening and collection: large debris like leaves and sticks is filtered out.</li>
+                  <li><span className="font-semibold text-brand-navy">2.</span> Coagulation and flocculation: chemicals are added so tiny dirt particles clump together.</li>
+                  <li><span className="font-semibold text-brand-navy">3.</span> Sedimentation: heavier particles settle to the bottom, leaving clearer water on top.</li>
+                  <li><span className="font-semibold text-brand-navy">4.</span> Filtration: water passes through sand, gravel, or charcoal to remove fine particles.</li>
+                  <li><span className="font-semibold text-brand-navy">5.</span> Disinfection: chlorine, UV light, or ozone kills harmful germs.</li>
+                </ol>
+
+                <p className="mt-6 text-base leading-8 text-slate-600">
+                  Without treatment, water can carry germs that cause diarrhea, typhoid, and cholera—especially in rural villages and schools. A small plant in a school or community provides a steady supply of safe drinking water for children and families.
+                </p>
               </div>
             </Reveal>
           </div>

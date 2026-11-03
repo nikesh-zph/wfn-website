@@ -132,6 +132,29 @@ textarea {
     border-color: var(--button-hover);
     color: #ffffff;
   }
+
+  .highlight-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    animation: highlightCycle 12s infinite;
+  }
+}
+
+@keyframes highlightCycle {
+  0%, 18% {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  22%, 42% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  48%, 100% {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
