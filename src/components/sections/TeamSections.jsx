@@ -2,7 +2,7 @@ import { useState } from 'react'
 import {  Mail } from 'lucide-react'
 import Container from '../ui/Container'
 import Reveal from '../ui/Reveal'
-import { leadership, members, staff } from '../../data/team'
+import { leadership, members } from '../../data/team'
 
 const initials = (name) =>
   name
@@ -169,15 +169,7 @@ export default function TeamSection() {
               ))}
             </div>
           </div>
-
-          <div className="mt-20">
-            <GroupTitle subtitle="Working in the field every day">Office staff</GroupTitle>
-            <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-5">
-              {staff.map((person, index) => (
-                <MemberCard key={person.id} person={person} index={index} />
-              ))}
-            </div>
-          </div>
+         
         </div>
       </Container>
     </section>

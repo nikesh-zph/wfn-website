@@ -29,7 +29,7 @@ export const leadership = [
     id: 'dinesh-sangroula',
     name: 'Dinesh Sangroula',
     role: 'Treasurer',
-    image: photo('Dinesh-sangroula-e1698566446829.jpg'),
+    image: "https://wfn.org.np/wp-content/uploads/2026/11/IMG-20261103-WA0020.jpg",
     email: 'dinesh@wfn.org.np',
     facebook: 'https://www.facebook.com/dinesh.sangraula',
   },
@@ -70,12 +70,3 @@ export const members = [
 ]
 
 // Office staff (image: null shows an initials avatar)
-export const staff = [
-  {
-    id: 'anish-nepal',
-    name: 'Anish Nepal',
-    role: 'Field Officer',
-    image: null, // TODO: add a real photo
-    email: 'anish@wfn.org.np',
-  },
-]
