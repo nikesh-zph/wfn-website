@@ -32,6 +32,27 @@ const homeHighlights = [
       'Supportive equipment creates movement, dignity, and independence for people facing physical challenges.',
   },
   {
+    image: 'https://wfn.org.np/wp-content/uploads/2026/11/IMG-20261103-WA0009.jpg',
+    label: 'Dental care',
+    title: 'Dental care for healthier communities',
+    description:
+      'Basic dental support helps reduce pain, prevent infection, and restore confidence and wellbeing.',
+  },
+  {
+    image: 'https://wfn.org.np/wp-content/uploads/2026/11/IMG-20261103-WA00041.jpg',
+    label: 'Food support',
+    title: 'Food distributions that restore dignity',
+    description:
+      'Timely food assistance helps families meet urgent needs and regain strength during difficult times.',
+  },
+  {
+    image: 'https://wfn.org.np/wp-content/uploads/2026/11/IMG-20261103-WA00031.jpg',
+    label: 'Community care',
+    title: 'Food distribution support for vulnerable families',
+    description:
+      'Direct support to families in crisis brings hope, stability, and practical relief when it matters most.',
+  },
+  {
     image: 'https://wfn.org.np/wp-content/uploads/2026/11/IMG-20261103-WA0014.jpg',
     label: 'Education support',
     title: 'Education Support Program (ESP)',
