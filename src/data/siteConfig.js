@@ -13,7 +13,7 @@ export const siteConfig = {
   phone: '+977 9852683693',
   phones: ['+977 9852683693', '+977 9852676717'],
   email: 'info@wfn.gov.np', // TODO: confirm this is the correct public email
-  officeHours: '9:00 AM - 5:00 PM, Monday to Saturday',
+  officeHours: '9:00 AM - 5:00 PM, Monday to Friday',
   navLinks: [
     { label: 'Home', to: '/' },
     { label: 'About Us', to: '/about' },
