@@ -165,29 +165,32 @@ export default function GalleryPage() {
           {filteredGallery.length === 0 ? (
             <p className="py-20 text-center text-slate-600">No photos in this category yet.</p>
           ) : (
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {visibleItems.map((item, index) => (
-                <Reveal key={item.id} delay={(index % 3) * 0.05}>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedIndex(index)}
-                    className="group relative block w-full overflow-hidden rounded-[24px] text-left shadow-sm"
-                    aria-label={`Open gallery image: ${item.title}`}
-                  >
-                    <GalleryImage item={item} />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent opacity-80" />
-                    <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-gold">
-                        {item.category}
-                      </p>
-                      <h3 className="mt-2 text-lg font-semibold">{item.title}</h3>
-                      <span className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-white/90">
-                        View photo <ArrowRight size={14} />
-                      </span>
-                    </div>
-                  </button>
-                </Reveal>
-              ))}
+            <div className="mt-10 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="flex min-w-max gap-5">
+                {visibleItems.map((item, index) => (
+                  <Reveal key={item.id} delay={(index % 3) * 0.05}>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedIndex(index)}
+                      className="group block w-[280px] shrink-0 overflow-hidden rounded-[24px] border border-slate-200 bg-white text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_35px_rgba(15,23,42,0.08)] sm:w-[340px]"
+                      aria-label={`Open gallery image: ${item.title}`}
+                    >
+                      <div className="overflow-hidden">
+                        <GalleryImage item={item} />
+                      </div>
+                      <div className="p-4">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-crimson">
+                          {item.category}
+                        </p>
+                        <h3 className="mt-2 text-lg font-semibold text-slate-900">{item.title}</h3>
+                        <span className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-slate-700">
+                          View photo <ArrowRight size={14} />
+                        </span>
+                      </div>
+                    </button>
+                  </Reveal>
+                ))}
+              </div>
             </div>
           )}
 

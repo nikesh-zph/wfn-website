@@ -315,12 +315,14 @@ export default function HomePage() {
             <div className="flex min-w-max gap-5">
               {gallery.slice(0, 6).map((image, index) => (
                 <Reveal key={image.id} delay={index * 0.05}>
-                  <div className="group relative w-[280px] shrink-0 overflow-hidden rounded-[24px] sm:w-[340px]">
-                    <img src={image.src} alt={image.alt} className="h-72 w-full object-cover transition duration-500 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                      <p className="text-xs uppercase tracking-[0.18em] text-brand-gold">{image.category}</p>
-                      <h3 className="mt-2 text-xl font-semibold">{image.title}</h3>
+                  <div className="group w-[280px] shrink-0 overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_35px_rgba(15,23,42,0.08)] sm:w-[340px]">
+                    <div className="overflow-hidden">
+                      <img src={image.src} alt={image.alt} className="h-64 w-full object-cover transition duration-500 group-hover:scale-105" />
+                    </div>
+                    <div className="p-4">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-crimson">{image.category}</p>
+                      <h3 className="mt-2 text-lg font-semibold text-slate-900">{image.title}</h3>
+                      <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">{image.alt}</p>
                     </div>
                   </div>
                 </Reveal>
