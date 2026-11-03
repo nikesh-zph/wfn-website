@@ -67,7 +67,7 @@ export default function Footer() {
   const navLinks = siteConfig.navLinks ?? []
   const socialLinks = siteConfig.socialLinks ?? []
   const registration = siteConfig.registration ?? []
-  const phone = siteConfig.phone
+  const phoneNumbers = siteConfig.phones ?? [siteConfig.phone]
   const email = siteConfig.email
   const address = siteConfig.address
 
@@ -104,7 +104,7 @@ export default function Footer() {
               to="/contact"
               variant="outline"
               size="lg"
-              lassName="!rounded-full bg-brand-gold text-slate-900 hover:bg-white"
+              className="!rounded-full bg-brand-gold text-slate-900 hover:bg-white"
             >
               Volunteer
             </Button>
@@ -117,10 +117,12 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <Link to="/" className={`mb-5 inline-flex items-center gap-3 ${linkClass}`} aria-label="Work for Nepal home">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-crimson text-sm font-black text-white shadow-lg shadow-brand-crimson/20">
-                WFN
-              </span>
-              <span>
+              <img
+                src="https://wfn.org.np/storage/2023/09/wfn-logo.png"
+                alt="Work for Nepal logo"
+                className="h-12 w-auto max-w-[160px] object-contain sm:h-14"
+              />
+              <span className="hidden sm:block">
                 <span className="block text-lg font-black text-white">Work for Nepal</span>
                 <span className="block text-[10px] uppercase tracking-[0.22em] text-slate-400">
                   Community impact
@@ -192,13 +194,17 @@ export default function Footer() {
                   <span>{address}</span>
                 </p>
               )}
-              {phone && (
-                <p className="flex items-start gap-3">
-                  <Phone size={16} className="mt-0.5 shrink-0 text-brand-gold" aria-hidden="true" />
-                  <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} className={linkClass}>
-                    {phone}
-                  </a>
-                </p>
+              {phoneNumbers.length > 0 && (
+                <div className="space-y-2">
+                  {phoneNumbers.map((number) => (
+                    <p key={number} className="flex items-start gap-3">
+                      <Phone size={16} className="mt-0.5 shrink-0 text-brand-gold" aria-hidden="true" />
+                      <a href={`tel:${number.replace(/[^\d+]/g, '')}`} className={linkClass}>
+                        {number}
+                      </a>
+                    </p>
+                  ))}
+                </div>
               )}
               {email && (
                 <p className="flex items-start gap-3">

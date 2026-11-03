@@ -227,9 +227,9 @@ export default function HomePage() {
       <section className="bg-white py-20 sm:py-24">
         <Container>
           <SectionHeading
-            eyebrow="Featured programs"
-            title="Practical support for brighter futures"
-            description="Every program is designed to create visible, lasting change with the people who need it most."
+            eyebrow="Impact in action"
+            title="Practical support that changes lives"
+            description="Each program brings direct, visible support to families, children, and communities who need it most."
             centered
           />
 

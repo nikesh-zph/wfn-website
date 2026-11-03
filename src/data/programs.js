@@ -42,7 +42,7 @@ export const programs = [
     slug: 'health-and-sanitation',
     title: 'Health & Sanitation',
     category: 'Health',
-    image: 'https://wfn.org.np/storage/2023/10/IMG20230424165947-768x433.jpg',
+    image: 'https://wfn.org.np/wp-content/uploads/2026/11/IMG-20261103-WA0000.jpg',
     summary:
       'School health programs and awareness on health and sanitation for local youth and families.',
     description:
@@ -53,15 +53,53 @@ export const programs = [
       'Promote children’s rights and responsibilities',
     ],
     location: 'Jhapa, Morang & neighboring districts',
-    impact: 'Ongoing program', // TODO: add a real figure
+    impact: 'Ongoing program',
     badge: 'Health',
+  },
+  {
+    id: 3.5,
+    slug: 'dental-care-program',
+    title: 'Dental Care Program',
+    category: 'Health',
+    image: 'https://wfn.org.np/wp-content/uploads/2026/11/IMG-20261103-WA0009.jpg',
+    summary:
+      'Community dental care support to improve oral health, reduce pain, and help people access basic treatment.',
+    description:
+      'WFN supports dental care for underserved communities so people can access basic oral health treatment and avoid untreated pain, infection, and long-term complications. This outreach helps families regain health and confidence in daily life.',
+    goals: [
+      'Provide dental checkups and treatment support',
+      'Improve access to oral healthcare',
+      'Promote healthier communities',
+    ],
+    location: 'Jhapa, Morang & neighboring districts',
+    impact: 'Community based support',
+    badge: 'Dental',
+  },
+  {
+    id: 3.6,
+    slug: 'food-distribution-support',
+    title: 'Food Distribution Support',
+    category: 'Food Support',
+    image: 'https://wfn.org.np/wp-content/uploads/2026/11/IMG-20261103-WA00041.jpg',
+    summary:
+      'Emergency and regular food support for families facing hardship, poverty, and seasonal crisis.',
+    description:
+      'WFN provides food support to needy families so they can meet basic nutritional needs during hard times. Through timely distribution, we help reduce hunger, strengthen dignity, and support families during difficult circumstances.',
+    goals: [
+      'Serve families in need with food support',
+      'Reduce hunger in vulnerable communities',
+      'Support families during crisis periods',
+    ],
+    location: 'Jhapa, Morang & neighboring districts',
+    impact: 'Emergency and regular support',
+    badge: 'Food',
   },
   {
     id: 4,
     slug: 'livelihood-and-agriculture',
     title: 'Livelihood & Agriculture',
     category: 'Livelihood',
-    image: 'https://wfn.org.np/storage/2023/09/Clean-Water-Donation-768x336.jpg', // TODO: replace with a real livelihood or agriculture photo
+    image: 'https://wfn.org.np/wp-content/uploads/2026/11/IMG-20261103-WA00031.jpg',
     summary:
       'Skill orientation training, agriculture support and income-generating assistance to help villagers become self-reliant.',
     description:
@@ -72,7 +110,7 @@ export const programs = [
       'Run life skill and skill orientation training',
     ],
     location: 'Jhapa, Morang & neighboring districts',
-    impact: 'Ongoing program', // TODO: add a real figure
+    impact: 'Ongoing program',
     badge: 'Livelihood',
   },
   {

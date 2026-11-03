@@ -128,7 +128,18 @@ export default function ContactPage() {
               <h3 className="text-2xl font-bold">Visit our office</h3>
               <ul className="mt-8 space-y-5 text-slate-200">
                 <li className="flex gap-3"><MapPin className="mt-1 text-brand-gold" size={18} /> <span>{siteConfig.address}</span></li>
-                <li className="flex gap-3"><Phone className="mt-1 text-brand-gold" size={18} /> <a href={`tel:${siteConfig.phone}`} className="transition hover:text-brand-gold">{siteConfig.phone}</a></li>
+                <li className="space-y-2">
+                  <div className="flex gap-3">
+                    <Phone className="mt-1 text-brand-gold" size={18} />
+                    <div className="space-y-1">
+                      {siteConfig.phones?.map((number) => (
+                        <a key={number} href={`tel:${number.replace(/\s+/g, '')}`} className="block transition hover:text-brand-gold">
+                          {number}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </li>
                 <li className="flex gap-3"><Mail className="mt-1 text-brand-gold" size={18} /> <a href={`mailto:${siteConfig.email}`} className="transition hover:text-brand-gold">{siteConfig.email}</a></li>
                 <li className="flex gap-3"><Clock3 className="mt-1 text-brand-gold" size={18} /> <span>{siteConfig.officeHours}</span></li>
               </ul>
