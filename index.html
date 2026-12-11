@@ -8,11 +8,19 @@
     <meta property="og:description" content="Community-driven development and opportunity for families across Nepal." />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#0B2A5B" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/wfn-website/favicon.svg" />
     <title>Work for Nepal</title>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      const redirect = sessionStorage.redirect;
+      delete sessionStorage.redirect;
+      if (redirect) {
+        const redirectUrl = new URL(redirect);
+        history.replaceState(null, '', redirectUrl.pathname + redirectUrl.search + redirectUrl.hash);
+      }
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
