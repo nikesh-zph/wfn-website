@@ -14,7 +14,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 function App() {
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <BrowserRouter>
       <Suspense fallback={<RouteLoader />}>
         <Routes>
           <Route path="/" element={<Layout><HomePage /></Layout>} />
